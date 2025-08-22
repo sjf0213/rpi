@@ -1,0 +1,103 @@
+[tool.poetry]
+name = "rpi-project"
+version = "0.1.0"
+description = "Raspberry Pi projects with Python"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+packages = [
+    { include = "readbot" },
+    { include = "big-screen" },
+    { include = "opencv-gesture" },
+    { include = "why-rpi" }
+]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+pytest-cov = "^5.0.0"
+pytest-mock = "^3.14.0"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=readbot",
+    "--cov=big-screen",
+    "--cov=opencv-gesture", 
+    "--cov=why-rpi",
+    "--cov-branch",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=0",  # Set to 0 for now since we're only setting up infrastructure
+    "-vv",
+    "--tb=short",
+    "--capture=no"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Tests that take a long time to run"
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning"
+]
+log_cli = true
+log_cli_level = "INFO"
+
+[tool.coverage.run]
+source = ["readbot", "big-screen", "opencv-gesture", "why-rpi"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/conftest.py",
+    "*/.venv/*",
+    "*/venv/*",
+    "*/env/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "def __str__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "if typing.TYPE_CHECKING:",
+    "@abstractmethod",
+    "@abc.abstractmethod",
+    "except ImportError:",
+    "except KeyboardInterrupt:",
+    "pass"
+]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 0  # Set to 0 for now, change to 80 when adding actual tests
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
